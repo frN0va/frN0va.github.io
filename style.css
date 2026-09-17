@@ -740,62 +740,6 @@ button:hover {
     z-index: 1;
 }
 
-.about-carousel {
-    position: relative;
-    flex-shrink: 0;
-    width: 100%;
-    /* fill its grid column */
-}
-
-/* Fixed-height container so layout never shifts */
-.carousel-track {
-    position: relative;
-    width: 100%;
-    height: 450px;
-    /* matches your .about-image height */
-    border-radius: 12px;
-    overflow: hidden;
-}
-
-.carousel-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    opacity: 0;
-    transition: opacity 1.2s ease-in-out;
-    pointer-events: none;
-}
-
-.carousel-img.active {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-.carousel-dots {
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-    margin-top: 10px;
-}
-
-.carousel-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.25);
-    cursor: pointer;
-    transition: background 0.3s ease;
-}
-
-.carousel-dot.active {
-    background: rgba(255, 255, 255, 0.85);
-}
-
 .about-text .section-title {
     margin-bottom: 1.25rem;
 }
@@ -1334,13 +1278,6 @@ footer {
         justify-content: center;
     }
 
-    .carousel-track {
-        height: 320px;
-        /* scale down for mobile */
-        width: 75%;
-        margin: 0 auto;
-    }
-
     /* Profile */
     .profile-section {
         padding: 6rem 0 3rem;
@@ -1427,5 +1364,218 @@ footer {
     .section-title,
     .about-text h2 {
         font-size: 1.6rem;
+    }
+}
+
+/* ============================================================
+   PERSONAL HOMEPAGE
+   ============================================================ */
+
+.person-home .person-hero {
+    min-height: 760px;
+    align-items: center;
+    padding: 7rem 0 5rem;
+}
+
+.person-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+    gap: 5rem;
+    align-items: center;
+    width: 100%;
+}
+
+.person-hero-copy {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.person-heading {
+    font-family: var(--font-hero);
+    font-size: clamp(4.25rem, 8.5vw, 7.8rem);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    line-height: 0.92;
+    color: var(--text);
+    white-space: nowrap;
+    margin-bottom: 1.75rem;
+}
+
+.person-heading em {
+    color: var(--accent);
+    font-size: inherit;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+}
+
+.person-hero .hero-actions {
+    justify-content: center;
+}
+
+.person-hero-aside {
+    position: relative;
+    z-index: 1;
+}
+
+.person-portrait-wrap {
+    position: relative;
+    width: min(100%, 310px);
+    margin: 0 auto 2.5rem;
+}
+
+.person-portrait-wrap::after,
+.person-about .about-image-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border: 1px solid rgba(240, 192, 96, 0.14);
+    box-shadow: inset 0 0 24px rgba(11, 12, 15, 0.22);
+    pointer-events: none;
+}
+
+.person-portrait {
+    display: block;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: top center;
+    filter: saturate(0.82);
+    border: 1px solid var(--border);
+}
+
+.person-about .about-image-wrap {
+    position: relative;
+}
+
+.person-facts {
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.person-facts p {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.35rem 0;
+}
+
+.person-facts span {
+    color: var(--accent);
+}
+
+.person-note-section {
+    padding: 6rem 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.person-note-grid {
+    display: grid;
+    grid-template-columns: minmax(160px, 0.65fr) minmax(0, 1.35fr);
+    gap: 5rem;
+}
+
+.person-note-title {
+    max-width: 670px;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 1.3rem;
+}
+
+.person-note-body {
+    max-width: 600px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 1.4rem;
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--accent);
+    font-size: 0.88rem;
+    text-decoration: none;
+}
+
+.text-link:hover {
+    color: #fad070;
+}
+
+.text-link i {
+    transition: transform 0.2s ease;
+}
+
+.text-link:hover i {
+    transform: translateX(4px);
+}
+
+.person-projects {
+    padding-top: 7rem;
+}
+
+.person-section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.person-section-heading .section-title {
+    margin-bottom: 3rem;
+}
+
+@media (max-width: 768px) {
+    .person-home .person-hero {
+        min-height: auto;
+        padding: 8rem 0 5rem;
+    }
+
+    .person-hero-inner,
+    .person-note-grid {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+    }
+
+    .person-hero-copy {
+        text-align: center;
+    }
+
+    .person-heading {
+        font-size: clamp(3.6rem, 18vw, 5.2rem);
+    }
+
+    .person-hero .hero-actions {
+        justify-content: center;
+    }
+
+    .person-hero-aside {
+        max-width: 360px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .person-note-grid {
+        gap: 1rem;
+    }
+
+    .person-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0;
     }
 }

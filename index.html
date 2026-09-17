@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="person-home">
     <nav>
         <div class="nav-container">
             <div class="nav-logo">owen.</div>
@@ -36,34 +36,56 @@
         </div>
     </nav>
 
-    <header id="home">
-        <div class="container hero-content">
-            <h1 class="hero-title">Owen <span>Perry</span></h1>
-
-            <div class="hero-meta">
-                <p class="hero-subtitle">Full Stack Developer &amp; CS Student</p>
-                <span class="hero-meta-divider">·</span>
-                <p class="location"><i class="fas fa-map-marker-alt"></i> James Madison University</p>
+    <header id="home" class="person-hero">
+        <div class="container person-hero-inner">
+            <div class="person-hero-copy">
+                <h1 class="person-heading">Owen <em>Perry</em></h1>
+                <div class="hero-actions">
+                    <a href="https://github.com/frN0va" target="_blank" class="btn btn-primary">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                    <a href="#portfolio" class="btn btn-ghost">
+                        View Projects <i class="fas fa-arrow-down"></i>
+                    </a>
+                </div>
             </div>
-
-            <p class="hero-currently"><span>currently:</span> junior at JMU &middot; building Crate &middot;
-                listening to a lot of jazz</p>
-
-            <div class="hero-actions">
-                <a href="https://github.com/frN0va" target="_blank" class="btn btn-primary">
-                    <i class="fab fa-github"></i> GitHub
-                </a>
-                <a href="#portfolio" class="btn btn-ghost">
-                    View Projects <i class="fas fa-arrow-down"></i>
-                </a>
+            <div class="person-hero-aside">
+                <div class="person-portrait-wrap">
+                    <img src="images/Headshot.png" alt="Owen Perry" class="person-portrait">
+                </div>
+                <div class="person-facts">
+                    <p><span>Based in</span> Harrisonburg, VA</p>
+                    <p><span>Studying</span> Computer Science at JMU</p>
+                    <p><span>Usually</span> Coding or Watching Fooball & F1</p>
+                </div>
             </div>
         </div>
     </header>
 
-    <section id="portfolio" class="projects">
+    <section class="about person-about">
         <div class="container">
-            <p class="section-label">Work</p>
-            <h2 class="section-title">Featured Projects</h2>
+            <div class="about-content">
+                <div class="about-image-wrap">
+                    <img src="images/PoloHeadshot.png" alt="Owen Perry" class="about-image">
+                </div>
+                <div class="about-text">
+                    <p class="section-label">About</p>
+                    <h2 class="section-title">Hey, I'm Owen.</h2>
+                    <p>I'm a 21-year-old Full Stack Developer and CS student at James Madison University. I've been programming since 2018 — primarily in Python, Java, and JavaScript — but I pick up new languages fast.</p>
+                    <p>Outside of programming, I'm a 14-year musician specializing in percussion (concert, marching, and jazz), vocalist, and theatre enthusiast. I'm also a huge football fan, especially the JMU Dukes and the Minnesota Vikings. On top of that, I write my own independent JMU Football publication, <a href="https://purplereigns.substack.com/" target="_blank" class="inline-link">Purple Reigns</a>.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="projects person-projects">
+        <div class="container">
+            <div class="person-section-heading">
+                <div>
+                    <p class="section-label">Work</p>
+                    <h2 class="section-title">Featured Projects</h2>
+                </div>
+                <a href="/software.html" class="text-link">See all software <i class="fas fa-arrow-right"></i></a>
+            </div>
             <div class="project-grid">
 
                 <a href="https://cs343s26.github.io/team07/" target="_blank" class="project-card" data-num="01">
@@ -147,44 +169,6 @@
         </div>
     </section>
 
-    <section class="about">
-        <div class="container">
-            <div class="about-content">
-                <div class="about-carousel">
-                    <div class="carousel-track">
-                        <img src="images/StoolHeadshot.png" alt="Owen Perry" class="carousel-img active">
-                        <img src="images/NoJacketHeadshot.png" alt="Owen Perry" class="carousel-img">
-                        <img src="images/Headshot2.png" alt="Owen Perry" class="carousel-img">
-                    </div>
-                    <div class="carousel-dots">
-                        <span class="carousel-dot active"></span>
-                        <span class="carousel-dot"></span>
-                        <span class="carousel-dot"></span>
-                    </div>
-                </div>
-                <div class="about-text">
-                    <p class="section-label">About</p>
-                    <h2 class="section-title">Hey, I'm Owen.</h2>
-                    <p>I'm a 21-year-old Full Stack Developer and CS student at James Madison University. I've been
-                        programming since 2018 — primarily in Python, Java, and JavaScript — but I pick up new languages
-                        fast.</p>
-                    <p>Outside of programming, I'm a 14-year musician specializing in percussion (concert, marching, and
-                        jazz),
-                        vocalist, and theatre enthusiast. I'm also a huge football fan, especially the JMU Dukes and the
-                        Minnesota Vikings. On top of that, I write my own independent JMU Football publication,
-                        <a href="https://purplereigns.substack.com/" target="_blank" class="inline-link">Purple
-                            Reigns</a>.
-                    </p>
-                    <div class="about-pills">
-                        <span class="pill"><i class="fas fa-code"></i> Python · Java · JavaScript</span>
-                        <span class="pill"><i class="fas fa-drum"></i> Percussionist · Vocalist</span>
-                        <span class="pill"><i class="fas fa-football-ball"></i> JMU Dukes · Vikings</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <footer>
         <div class="container">
             <div class="social-links">
@@ -204,11 +188,9 @@
     <script src="app.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            gsap.fromTo('.hero-title', { y: 60, opacity: 0 }, { duration: 1, y: 0, opacity: 1, ease: 'power4.out', delay: 0.25 });
-            gsap.fromTo('.hero-subtitle', { y: 30, opacity: 0 }, { duration: 0.8, y: 0, opacity: 1, ease: 'power3.out', delay: 0.5 });
-            gsap.fromTo('.location', { y: 20, opacity: 0 }, { duration: 0.8, y: 0, opacity: 1, ease: 'power3.out', delay: 0.6 });
-            gsap.fromTo('.hero-currently', { y: 20, opacity: 0 }, { duration: 0.8, y: 0, opacity: 1, ease: 'power3.out', delay: 0.7 });
-            gsap.fromTo('.hero-actions', { y: 20, opacity: 0 }, { duration: 0.8, y: 0, opacity: 1, ease: 'power3.out', delay: 0.85 });
+            gsap.fromTo('.person-heading', { y: 40, opacity: 0 }, { duration: 0.9, y: 0, opacity: 1, ease: 'power4.out', delay: 0.25 });
+            gsap.fromTo('.person-hero .hero-actions', { y: 20, opacity: 0 }, { duration: 0.8, y: 0, opacity: 1, ease: 'power3.out', delay: 0.7 });
+            gsap.fromTo('.person-hero-aside', { x: 30, opacity: 0 }, { duration: 0.9, x: 0, opacity: 1, ease: 'power3.out', delay: 0.45 });
 
             // Mouse spotlight
             const header = document.querySelector('header');
@@ -250,20 +232,6 @@
 
             cards.forEach(card => { card.style.opacity = 0; observer.observe(card); });
 
-            const imgs = document.querySelectorAll('.carousel-img');
-            const dots = document.querySelectorAll('.carousel-dot');
-            let current = 0;
-
-            function goTo(n) {
-                imgs[current].classList.remove('active');
-                dots[current].classList.remove('active');
-                current = n;
-                imgs[current].classList.add('active');
-                dots[current].classList.add('active');
-            }
-
-            dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
-            setInterval(() => goTo((current + 1) % imgs.length), 5000);
         });
     </script>
 </body>
