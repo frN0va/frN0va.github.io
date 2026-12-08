@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Stats | Owen Perry</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon/favicon.ico" />
+    <link rel="stylesheet" href="style.css">
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+
+        .stats-page {
+            min-height: 100vh;
+            padding: 40px 0 80px;
+        }
+
+        .stats-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .stats-bar .nav-logo {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .quiet-btn {
+            padding: 0;
+            border: 0;
+            background: none;
+            color: var(--text-muted);
+            font: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .quiet-btn:hover {
+            color: var(--text);
+        }
+
+        .stats-title {
+            font-family: var(--font-hero);
+            font-size: clamp(3.2rem, 9vw, 6rem);
+            font-weight: 400;
+            line-height: 0.9;
+            letter-spacing: 0.01em;
+        }
+
+        .stats-sub {
+            margin-top: 10px;
+            color: var(--text-muted);
+        }
+
+        /* Sign in */
+        .gate {
+            max-width: 380px;
+            margin-top: 40px;
+            display: grid;
+            gap: 12px;
+        }
+
+        .gate label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .gate input {
+            width: 100%;
+            margin-top: 6px;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface);
+            color: var(--text);
+            font: inherit;
+        }
+
+        .gate input:focus,
+        .site-tab:focus-visible,
+        .range button:focus-visible,
+        .gate button:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .gate button {
+            justify-self: start;
+            padding: 11px 22px;
+            border: 0;
+            border-radius: 999px;
+            background: var(--accent);
+            color: #1a1408;
+            font: inherit;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .gate-error {
+            color: #ff8a7a;
+            font-size: 0.9rem;
+            min-height: 1.4em;
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: end;
+            justify-content: space-between;
+            gap: 16px 24px;
+            margin: 40px 0 28px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .site-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 26px;
+        }
+
+        .site-tab {
+            margin-bottom: -1px;
+            padding: 4px 0 12px;
+            border: 0;
+            border-bottom: 2px solid transparent;
+            background: none;
+            color: var(--text-muted);
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .site-tab:hover {
+            color: var(--text);
+        }
+
+        .site-tab[aria-pressed="true"] {
+            color: var(--text);
+            border-bottom-color: var(--accent);
+        }
+
+        .range {
+            display: inline-flex;
+            margin-bottom: 10px;
+            padding: 3px;
+            border-radius: 999px;
+            background: var(--surface);
+        }
+
+        .range button {
+            padding: 6px 13px;
+            border: 0;
+            border-radius: 999px;
+            background: none;
+            color: var(--text-muted);
+            font: inherit;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .range button,
+        .site-tab,
+        .quiet-btn {
+            box-shadow: none !important;
+            transform: none !important;
+        }
+
+        .range button[aria-pressed="true"] {
+            background: var(--surface-2);
+            color: var(--text);
+        }
+
+        /* Numbers */
+        .body {
+            transition: opacity 0.15s;
+        }
+
+        .body.is-loading {
+            opacity: 0.45;
+        }
+
+        .numbers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1px;
+            margin-bottom: 36px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--border);
+        }
+
+        .numbers div {
+            padding: 18px 20px;
+            background: var(--bg);
+        }
+
+        .numbers dt {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .numbers dd {
+            margin-top: 2px;
+            font-family: var(--font-hero);
+            font-size: 2.8rem;
+            line-height: 1;
+            letter-spacing: 0.02em;
+        }
+
+        /* Daily chart */
+        .chart {
+            margin-bottom: 44px;
+        }
+
+        .chart-head,
+        .chart-axis {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+        }
+
+        .chart-head {
+            margin-bottom: 12px;
+        }
+
+        .chart-head strong {
+            color: var(--text);
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .bars {
+            display: grid;
+            grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+            align-items: end;
+            gap: clamp(1px, 0.35vw, 5px);
+            height: 160px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .bar {
+            height: max(var(--h), 2px);
+            border-radius: 3px 3px 0 0;
+            background: rgba(240, 192, 96, 0.45);
+        }
+
+        .bar:hover,
+        .bar.today {
+            background: var(--accent);
+        }
+
+        .chart-axis {
+            margin-top: 8px;
+        }
+
+        /* Lists */
+        .lists {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 36px 40px;
+        }
+
+        .list h2 {
+            margin-bottom: 14px;
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .list ol {
+            list-style: none;
+            display: grid;
+            gap: 12px;
+        }
+
+        .list li {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 8px;
+            font-size: 0.92rem;
+        }
+
+        .list li::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: var(--share);
+            height: 3px;
+            border-radius: 2px;
+            background: rgba(240, 192, 96, 0.55);
+        }
+
+        .list li span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .empty {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .note {
+            margin-top: 44px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            max-width: 70ch;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .body {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="stats-page">
+        <div class="container">
+            <div class="stats-bar">
+                <a href="/" class="nav-logo">owen.</a>
+                <button id="sign-out" class="quiet-btn" type="button" hidden>Sign out</button>
+            </div>
+
+            <h1 class="stats-title">Site stats</h1>
+            <p class="stats-sub">n0va.tech, the JMU Football Tracker and Marquee, in one place.</p>
+
+            <form id="gate" class="gate" hidden>
+                <label>Admin password
+                    <input id="password" type="password" autocomplete="current-password" required>
+                </label>
+                <button type="submit">Sign in</button>
+                <p id="gate-error" class="gate-error" role="alert"></p>
+            </form>
+
+            <section id="dashboard" hidden>
+                <div class="controls">
+                    <div class="site-tabs" role="group" aria-label="Site">
+                        <button class="site-tab" type="button" data-site="all" aria-pressed="true">All sites</button>
+                        <button class="site-tab" type="button" data-site="n0va" aria-pressed="false">n0va.tech</button>
+                        <button class="site-tab" type="button" data-site="tracker" aria-pressed="false">Football Tracker</button>
+                        <button class="site-tab" type="button" data-site="marquee" aria-pressed="false">Marquee</button>
+                    </div>
+                    <div class="range" role="group" aria-label="Time range">
+                        <button type="button" data-days="7" aria-pressed="false">7 days</button>
+                        <button type="button" data-days="30" aria-pressed="true">30 days</button>
+                        <button type="button" data-days="90" aria-pressed="false">90 days</button>
+                    </div>
+                </div>
+                <div id="body" class="body" aria-live="polite"></div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        const API = 'https://jmu-football-tracker-188fd6dfae1f.herokuapp.com/api';
+        const TOKEN_KEY = 'statsSession';
+        const state = { site: 'all', days: 30 };
+
+        const SITE_NAMES = { n0va: 'n0va.tech', tracker: 'Football Tracker', marquee: 'Marquee' };
+        const SHORT_SITE = { n0va: 'n0va.tech', tracker: 'Tracker', marquee: 'Marquee' };
+        const LINK_NAMES = {
+            tracker: 'Football Tracker', marquee: 'Marquee', n0va: 'n0va.tech', github: 'GitHub',
+            linkedin: 'LinkedIn', resume: 'Resume', email: 'Email', x: 'X', newsletter: 'Newsletter',
+            'ko-fi': 'Ko-fi', other: 'Other links',
+        };
+        const TRACKER_VIEWS = {
+            hs: ['High school', { 'hs-commitment': 'Commitments', visit: 'Visits', offer: 'Offers' }],
+            portal: ['Transfer portal', {
+                'portal-offer': 'Offers', 'portal-visit': 'Visits', 'transfer-portal': 'Committed',
+                departing: 'Departing', 're-signed': 'Re-signed',
+            }],
+        };
+
+        const $ = (id) => document.getElementById(id);
+        const escapeHtml = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const number = (n) => Number(n || 0).toLocaleString('en-US');
+        const shortDay = (key) => new Date(`${key}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+
+        function pageLabel(key) {
+            // On "All sites" each page arrives as "site|page".
+            const [maybeSite, rest] = String(key).split('|');
+            if (rest !== undefined) return `${SHORT_SITE[maybeSite] || maybeSite} / ${pageLabel(rest)}`;
+            const [group, name] = String(key).split('/');
+            if (group === 'page') {
+                const page = name === 'home' ? 'Home' : name.charAt(0).toUpperCase() + name.slice(1).replace(/-/g, ' ');
+                return page;
+            }
+            const section = TRACKER_VIEWS[group];
+            if (!section) return key;
+            return name === 'all' || !section[1][name] ? section[0] : `${section[0]}: ${section[1][name]}`;
+        }
+
+        function session() {
+            try {
+                const saved = JSON.parse(sessionStorage.getItem(TOKEN_KEY) || 'null');
+                const expires = Number(saved?.expiresAt) || Date.parse(saved?.expiresAt);
+                if (saved?.token && expires > Date.now()) return saved.token;
+            } catch { /* fall through */ }
+            return null;
+        }
+
+        function showGate(message = '') {
+            try { sessionStorage.removeItem(TOKEN_KEY); } catch {}
+            $('dashboard').hidden = true;
+            $('sign-out').hidden = true;
+            $('gate').hidden = false;
+            $('gate-error').textContent = message;
+            $('password').focus();
+        }
+
+        function showDashboard() {
+            $('gate').hidden = true;
+            $('dashboard').hidden = false;
+            $('sign-out').hidden = false;
+            load();
+        }
+
+        $('gate').addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const button = event.submitter;
+            button.disabled = true;
+            $('gate-error').textContent = '';
+            try {
+                const response = await fetch(`${API}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password: $('password').value }),
+                });
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok) throw new Error(data.message || 'Sign-in failed. Try again.');
+                sessionStorage.setItem(TOKEN_KEY, JSON.stringify({ token: data.token, expiresAt: data.expiresAt }));
+                // Your own visits stop counting from this browser.
+                try { localStorage.setItem('skipStats', '1'); } catch {}
+                $('password').value = '';
+                showDashboard();
+            } catch (error) {
+                $('gate-error').textContent = error.message === 'Failed to fetch'
+                    ? "Couldn't reach the server. It may be waking up; try again in a few seconds."
+                    : error.message;
+            } finally {
+                button.disabled = false;
+            }
+        });
+
+        $('sign-out').addEventListener('click', () => showGate());
+
+        document.querySelectorAll('.site-tab').forEach(tab => tab.addEventListener('click', () => {
+            state.site = tab.dataset.site;
+            load();
+        }));
+        document.querySelectorAll('.range button').forEach(button => button.addEventListener('click', () => {
+            state.days = Number(button.dataset.days);
+            load();
+        }));
+
+        function list(title, rows, labelFor = (l) => l, empty = 'Nothing yet') {
+            const max = Math.max(1, ...rows.map(r => r.count));
+            return `<section class="list"><h2>${title}</h2>${rows.length
+                ? `<ol>${rows.map(r => `<li style="--share:${(r.count / max * 100).toFixed(1)}%"><span>${escapeHtml(labelFor(r.label))}</span><strong>${number(r.count)}</strong></li>`).join('')}</ol>`
+                : `<p class="empty">${empty}</p>`}</section>`;
+        }
+
+        function chart(daily) {
+            const max = Math.max(1, ...daily.map(d => d.visitors));
+            const top = Math.max(0, ...daily.map(d => d.visitors));
+            const last = daily[daily.length - 1];
+            return `<figure class="chart" aria-label="Visits per day">
+                <figcaption class="chart-head"><strong>Visits per day</strong><span>Busiest day: ${number(top)}</span></figcaption>
+                <div class="bars" style="--n:${daily.length}">${daily.map(d => `<div class="bar${d === last ? ' today' : ''}" style="--h:${(d.visitors / max * 100).toFixed(1)}%" title="${shortDay(d.day)}: ${number(d.visitors)} visit${d.visitors === 1 ? '' : 's'}, ${number(d.views)} page view${d.views === 1 ? '' : 's'}"></div>`).join('')}</div>
+                <div class="chart-axis"><span>${shortDay(daily[0].day)}</span><span>Today</span></div>
+            </figure>`;
+        }
+
+        async function load() {
+            const token = session();
+            if (!token) return showGate();
+            document.querySelectorAll('.site-tab').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.site === state.site)));
+            document.querySelectorAll('.range button').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.days) === state.days)));
+            const body = $('body');
+            body.classList.add('is-loading');
+            try {
+                const response = await fetch(`${API}/stats?days=${state.days}&site=${state.site}`, {
+                    headers: { Authorization: `Bearer ${token}` },
+                });
+                if (response.status === 401 || response.status === 403) return showGate('Your session ended. Sign in again.');
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const s = await response.json();
+                const numbers = [['Visits', s.visits], ['Page views', s.views], ['Clicks out', s.clicks]];
+                if (s.calls !== null && s.calls !== undefined) numbers.push(['Shots called', s.calls]);
+                body.innerHTML = `
+                    <dl class="numbers">${numbers.map(([k, v]) => `<div><dt>${k}</dt><dd>${number(v)}</dd></div>`).join('')}</dl>
+                    ${chart(s.daily)}
+                    <div class="lists">
+                        ${state.site === 'all' ? list('Visits by site', s.sites || [], (l) => SITE_NAMES[l] || l) : ''}
+                        ${list('Where visits came from', s.sources)}
+                        ${list(state.site === 'tracker' ? 'What people opened' : 'Pages', s.sections, pageLabel)}
+                        ${list('Links clicked', s.outbound, (l) => LINK_NAMES[l] || l, 'No clicks yet')}
+                    </div>
+                    <p class="note">${s.visits ? `${s.mobileShare}% of visits were on a phone. ` : ''}A visit is one person on one site on one day. No cookies are used, and visits from browsers you've signed in on aren't counted. To stop counting a browser on Marquee, open marquee.n0va.tech/?nostats once.</p>`;
+            } catch (error) {
+                body.innerHTML = `<p class="empty">Stats didn't load. The server may be waking up; switch tabs to try again.</p>`;
+            } finally {
+                body.classList.remove('is-loading');
+            }
+        }
+
+        if (session()) showDashboard();
+        else showGate();
+    </script>
+</body>
+
+</html>
