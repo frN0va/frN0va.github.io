@@ -25,7 +25,7 @@
 <body>
     <nav>
         <div class="nav-container">
-            <div class="nav-logo">owen.</div>
+            <a href="/" class="nav-logo">owen.</a>
             <button class="mobile-menu-btn" aria-label="Toggle menu">
                 <span class="hamburger"></span>
             </button>
@@ -49,13 +49,43 @@
             <div class="project-grid">
 
                 <div class="project-card" data-num="01">
+                    <img src="images/football-tracker.png" alt="JMU Football Tracker" class="card-image"
+                        onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+                    <div class="card-placeholder"
+                        style="--placeholder-gradient: linear-gradient(135deg, #1a1a10 0%, #111108 100%)"></div>
+                    <div class="card-scrim"></div>
+                    <div class="card-overlay"></div>
+                    <span class="card-num">01</span>
+                    <div class="card-tags-top project-tags">
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">Heroku</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title-wrap">
+                            <div class="card-footer">
+                                <h3>JMU Football Tracker</h3>
+                            </div>
+                            <p class="card-desc">I was tired of hunting Twitter for JMU recruiting news, so I built
+                                this. Tracks commits, visits, and offers with near real-time updates.</p>
+                            <div class="project-links">
+                                <a href="https://www.n0va.tech/jmu-football-tracker" target="_blank"
+                                    class="project-link"><i class="fa-solid fa-link"></i> Demo</a>
+                                <a href="https://github.com/frN0va/football-tracker" target="_blank"
+                                    class="project-link"><i class="fa-brands fa-github"></i> Code</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-num="02">
                     <img src="images/crate.png" alt="Crate" class="card-image"
                         onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
                     <div class="card-placeholder"
                         style="--placeholder-gradient: linear-gradient(135deg, #1a1a2a 0%, #0f0f1a 100%)"></div>
                     <div class="card-scrim"></div>
                     <div class="card-overlay"></div>
-                    <span class="card-num">01</span>
+                    <span class="card-num">02</span>
                     <div class="card-tags-top project-tags">
                         <span class="tag">HTML</span>
                         <span class="tag">CSS</span>
@@ -77,14 +107,14 @@
                 </div>
 
 
-                <div class="project-card" data-num="02">
+                <div class="project-card" data-num="03">
                     <img src="images/marquee.png" alt="Marquee" class="card-image"
                         onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
                     <div class="card-placeholder"
                         style="--placeholder-gradient: linear-gradient(135deg, #1a1520 0%, #110e18 100%)"></div>
                     <div class="card-scrim"></div>
                     <div class="card-overlay"></div>
-                    <span class="card-num">02</span>
+                    <span class="card-num">03</span>
                     <div class="card-tags-top project-tags">
                         <span class="tag">React</span>
                         <span class="tag">CSS</span>
@@ -107,14 +137,14 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-num="03">
+                <div class="project-card" data-num="04">
                     <img src="images/cinescore.png" alt="Cinescore" class="card-image"
                         onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
                     <div class="card-placeholder"
                         style="--placeholder-gradient: linear-gradient(135deg, #1a1510 0%, #120f08 100%)"></div>
                     <div class="card-scrim"></div>
                     <div class="card-overlay"></div>
-                    <span class="card-num">03</span>
+                    <span class="card-num">04</span>
                     <div class="card-tags-top project-tags">
                         <span class="tag">React</span>
                         <span class="tag">Rust</span>
@@ -137,14 +167,14 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-num="04">
+                <div class="project-card" data-num="05">
                     <img src="images/fossil-fortune.png" alt="Fossil Fortune" class="card-image"
                         onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
                     <div class="card-placeholder"
                         style="--placeholder-gradient: linear-gradient(135deg, #1a2a1a 0%, #0f1a0f 100%)"></div>
                     <div class="card-scrim"></div>
                     <div class="card-overlay"></div>
-                    <span class="card-num">04</span>
+                    <span class="card-num">05</span>
                     <div class="card-tags-top project-tags">
                         <span class="tag">JavaScript</span>
                         <span class="tag">p5.js</span>
@@ -161,36 +191,6 @@
                                 <a href="https://www.fossilfortune.com" target="_blank" class="project-link"><i
                                         class="fa-solid fa-link"></i> Demo</a>
                                 <a href="https://github.com/JMU-CS345/CS345_FA24_team8" target="_blank"
-                                    class="project-link"><i class="fa-brands fa-github"></i> Code</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card" data-num="05">
-                    <img src="images/football-tracker.png" alt="Football Tracker" class="card-image"
-                        onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
-                    <div class="card-placeholder"
-                        style="--placeholder-gradient: linear-gradient(135deg, #1a1a10 0%, #111108 100%)"></div>
-                    <div class="card-scrim"></div>
-                    <div class="card-overlay"></div>
-                    <span class="card-num">05</span>
-                    <div class="card-tags-top project-tags">
-                        <span class="tag">JavaScript</span>
-                        <span class="tag">Node.js</span>
-                        <span class="tag">Heroku</span>
-                    </div>
-                    <div class="card-content">
-                        <div class="card-title-wrap">
-                            <div class="card-footer">
-                                <h3>Football Tracker</h3>
-                            </div>
-                            <p class="card-desc">I was tired of hunting Twitter for JMU recruiting news, so I built
-                                this. Tracks commits, visits, and offers with near real-time updates.</p>
-                            <div class="project-links">
-                                <a href="https://www.n0va.tech/jmu-football-tracker" target="_blank"
-                                    class="project-link"><i class="fa-solid fa-link"></i> Demo</a>
-                                <a href="https://github.com/frN0va/football-tracker" target="_blank"
                                     class="project-link"><i class="fa-brands fa-github"></i> Code</a>
                             </div>
                         </div>
